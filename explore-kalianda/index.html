@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="id" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Kalianda — Panduan Wisata Pantai Lampung Selatan</title>
+  <meta name="description" content="Panduan interaktif wisata pantai Kalianda, Lampung Selatan lengkap dengan filter destinasi, info tiket, dan kalkulator estimasi budget liburan." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            sand: {
+              200: '#E8DAC6',
+              300: '#D8C2A3',
+              400: '#C5A880',
+              500: '#A6885E',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    body { font-family: 'Inter', system-ui, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif; }
+
+    /* Rich matte coastal charcoal & warm champagne depth */
+    .bg-coastal {
+      background-color: #101318;
+      background-image:
+        radial-gradient(at 14% 8%, rgba(197, 168, 128, 0.11) 0px, transparent 48%),
+        radial-gradient(at 86% 18%, rgba(56, 102, 128, 0.14) 0px, transparent 50%),
+        linear-gradient(165deg, #101318 0%, #151921 52%, #0D1014 100%);
+      background-attachment: fixed;
+    }
+    html:not(.dark) .bg-coastal {
+      background-color: #E7E3DC;
+      background-image:
+        radial-gradient(at 14% 10%, rgba(197, 168, 128, 0.24) 0px, transparent 50%),
+        radial-gradient(at 85% 20%, rgba(148, 163, 184, 0.16) 0px, transparent 50%),
+        linear-gradient(165deg, #ECE8E1 0%, #E4DFD6 55%, #DFD9CE 100%);
+      background-attachment: fixed;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeUp 0.35s ease-out forwards; }
+
+    .tagline-transition {
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tagline-out { opacity: 0; transform: translateY(-6px); }
+    .tagline-in { opacity: 1; transform: translateY(0); }
+
+    @keyframes eqBar {
+      0%, 100% { height: 4px; }
+      50% { height: 13px; }
+    }
+    .eq-bar {
+      width: 2.5px;
+      height: 5px;
+      border-radius: 99px;
+      background-color: currentColor;
+    }
+    .eq-playing .eq-bar:nth-child(1) { animation: eqBar 0.85s ease-in-out infinite; }
+    .eq-playing .eq-bar:nth-child(2) { animation: eqBar 0.65s ease-in-out 0.15s infinite; }
+    .eq-playing .eq-bar:nth-child(3) { animation: eqBar 0.95s ease-in-out 0.3s infinite; }
+
+
+    .hero-char {
+      display: inline-block;
+      opacity: 0;
+      transform: translateX(-16px);
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .hero-char.is-visible {
+      opacity: 1;
+      transform: translateX(0);
+    }
+    .hero-char.is-exiting {
+      opacity: 0;
+      transform: translateX(14px);
+    }
+  </style>
+</head>
+<body class="bg-coastal text-stone-900 dark:text-[#F3F0EA] antialiased selection:bg-sand-300 selection:text-stone-950 transition-colors duration-200 overflow-x-hidden">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 bg-[#ECE8E1]/85 dark:bg-[#101318]/85 backdrop-blur-md border-b border-stone-300/70 dark:border-white/[0.08]">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <a href="#beranda" class="flex items-center gap-2 font-display font-bold text-base tracking-tight text-stone-900 dark:text-[#F5F2EB]">
+        <i data-lucide="compass" class="w-4 h-4 text-sand-500 dark:text-sand-400"></i>
+        <span>Explore Kalianda</span>
+      </a>
+
+      <nav class="hidden sm:flex items-center gap-7 text-sm text-stone-600 dark:text-stone-400">
+        <a href="#destinasi" class="hover:text-stone-950 dark:hover:text-[#F5F2EB] transition-colors">Destinasi</a>
+        <a href="#kalkulator" class="hover:text-stone-950 dark:hover:text-[#F5F2EB] transition-colors">Kalkulator Budget</a>
+        <a href="#tips" class="hover:text-stone-950 dark:hover:text-[#F5F2EB] transition-colors">Tips Kunjungan</a>
+      </nav>
+
+      <div class="flex items-center gap-2">
+        <div id="liveClockPill" aria-label="Waktu Kalianda saat ini"
+          class="inline-flex items-center gap-1.5 h-9 px-2.5 sm:px-3 rounded-lg border border-stone-300/90 dark:border-white/10 bg-stone-100/70 dark:bg-white/[0.04] text-stone-700 dark:text-stone-200 text-xs font-medium tabular-nums select-none">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="liveClock">--:--:--</span>
+          <span class="hidden sm:inline text-[10px] font-semibold uppercase tracking-wider text-stone-500 dark:text-sand-400">WIB</span>
+        </div>
+
+        <button id="musicToggle" type="button" aria-label="Putar atau jeda musik santai"
+          class="inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-stone-300/90 dark:border-white/10 bg-stone-100/70 dark:bg-white/[0.04] text-stone-700 dark:text-stone-200 hover:border-stone-400 dark:hover:border-sand-400/50 text-xs font-medium transition-colors">
+          <span id="musicEq" class="inline-flex items-end gap-[2.5px] h-3.5 text-sand-500 dark:text-sand-400">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span id="musicLabel" class="hidden sm:inline">Ambience</span>
+        </button>
+
+        <button id="themeToggle" type="button" aria-label="Ubah tema tampilan"
+          class="w-9 h-9 rounded-lg border border-stone-300/90 dark:border-white/10 bg-stone-100/70 dark:bg-white/[0.04] text-stone-600 dark:text-stone-300 hover:text-stone-900 dark:hover:text-white flex items-center justify-center transition-colors">
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+        </button>
+
+        <button id="mobileMenuBtn" type="button" aria-label="Buka menu navigasi"
+          class="sm:hidden w-9 h-9 rounded-lg border border-stone-300/90 dark:border-white/10 bg-stone-100/70 dark:bg-white/[0.04] text-stone-700 dark:text-stone-200 flex items-center justify-center">
+          <i data-lucide="menu" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden sm:hidden border-t border-stone-300/70 dark:border-white/10 bg-[#ECE8E1] dark:bg-[#101318] px-5 py-3 space-y-1 text-sm">
+      <a href="#destinasi" class="mobile-nav-link block py-2 text-stone-700 dark:text-stone-300">Destinasi</a>
+      <a href="#kalkulator" class="mobile-nav-link block py-2 text-stone-700 dark:text-stone-300">Kalkulator Budget</a>
+      <a href="#tips" class="mobile-nav-link block py-2 text-stone-700 dark:text-stone-300">Tips Kunjungan</a>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-5 sm:px-6">
+
+    <!-- Editorial Hero Banner -->
+    <section id="beranda" class="pt-8 pb-14 sm:pt-12 sm:pb-20">
+      <div class="relative rounded-3xl overflow-hidden border border-stone-300/70 dark:border-white/10 shadow-2xl shadow-black/25">
+        <div class="aspect-[16/10] sm:aspect-[16/8] w-full bg-stone-900">
+          <img src="assets/kedu-warna.jpg" alt="Panorama Sunset Pantai Kalianda dengan latar Gunung Rajabasa"
+            class="w-full h-full object-cover" />
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0D1015] via-[#0D1015]/55 to-[#0D1015]/15"></div>
+
+        <div class="absolute inset-0 p-6 sm:p-10 md:p-12 flex flex-col justify-end">
+          <div class="max-w-2xl space-y-3 sm:space-y-4">
+            <h1 id="heroTitle" aria-label="Pesona Pesisir Pantai Kalianda" class="text-2xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-[#F7F5F0] leading-[1.15]">
+              Pesona Pesisir Pantai Kalianda
+            </h1>
+
+            <div class="min-h-[1.75rem] flex items-center">
+              <p id="heroTagline" class="tagline-transition tagline-in text-sm sm:text-lg font-medium text-sand-200/95">
+                Jelajahi 5 pantai ikonik dengan panorama Gunung Rajabasa & senja terbaik.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href="#destinasi"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-[#F4F0E8] hover:bg-sand-200 text-stone-950 text-sm font-semibold transition-colors">
+                <span>Jelajahi Pantai</span>
+                <i data-lucide="arrow-down" class="w-4 h-4"></i>
+              </a>
+              <a href="#kalkulator"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 text-white text-sm font-medium transition-colors">
+                <i data-lucide="calculator" class="w-4 h-4"></i>
+                <span>Hitung Budget</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compact Overview Strip -->
+      <div class="grid grid-cols-3 gap-4 mt-6 p-4 sm:p-5 rounded-2xl border border-stone-300/70 dark:border-white/[0.08] bg-stone-100/65 dark:bg-[#161A22]/85">
+        <div>
+          <p class="text-lg sm:text-xl font-bold text-stone-900 dark:text-[#F5F2EB]">5 Pantai</p>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Pilihan Populer Kalianda</p>
+        </div>
+        <div class="border-l border-stone-300/70 dark:border-white/10 pl-4">
+          <p class="text-lg sm:text-xl font-bold text-stone-900 dark:text-[#F5F2EB]">Rp15rb+</p>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Kisaran Tiket Masuk</p>
+        </div>
+        <div class="border-l border-stone-300/70 dark:border-white/10 pl-4">
+          <p class="text-lg sm:text-xl font-bold text-stone-900 dark:text-[#F5F2EB]">Lampung Selatan</p>
+          <p class="text-xs text-stone-500 dark:text-stone-400">Kawasan Pesisir Kalianda</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Destinasi Pantai -->
+    <section id="destinasi" class="py-14 border-t border-stone-300/70 dark:border-white/[0.08]">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5 mb-8">
+        <div class="space-y-1.5">
+          <p class="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-sand-400">Destinasi</p>
+          <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 dark:text-[#F5F2EB]">Pantai Populer di Kalianda</h2>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+            <input id="beachSearch" type="text" placeholder="Cari pantai atau fasilitas..."
+              class="w-full sm:w-56 pl-9 pr-3 py-2 rounded-lg border border-stone-300 dark:border-white/10 bg-white/80 dark:bg-[#161A22] text-xs sm:text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-sand-400/60" />
+          </div>
+
+          <div id="beachFilters" class="flex flex-wrap gap-1.5">
+            <button type="button" data-filter="all" class="beach-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-stone-50 dark:bg-[#F3EFE8] dark:text-stone-950 transition-colors">Semua</button>
+            <button type="button" data-filter="sunset" class="beach-filter px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400 hover:bg-stone-200/70 dark:hover:bg-white/[0.06] transition-colors">Sunset</button>
+            <button type="button" data-filter="keluarga" class="beach-filter px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400 hover:bg-stone-200/70 dark:hover:bg-white/[0.06] transition-colors">Keluarga</button>
+            <button type="button" data-filter="estetik" class="beach-filter px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400 hover:bg-stone-200/70 dark:hover:bg-white/[0.06] transition-colors">Estetik</button>
+            <button type="button" data-filter="camping" class="beach-filter px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400 hover:bg-stone-200/70 dark:hover:bg-white/[0.06] transition-colors">Camping</button>
+            <button type="button" data-filter="favorit" id="favFilterBtn" class="beach-filter px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400 hover:bg-stone-200/70 dark:hover:bg-white/[0.06] transition-colors">Favorit (0)</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="beachGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated by JS -->
+      </div>
+
+      <div id="beachEmpty" class="hidden py-12 text-center rounded-2xl border border-dashed border-stone-400/70 dark:border-white/15">
+        <p class="text-sm text-stone-500 dark:text-stone-400">Tidak ada pantai yang cocok dengan filter saat ini.</p>
+        <button id="resetFilterBtn" type="button"
+          class="mt-3 px-4 py-2 rounded-lg bg-stone-900 dark:bg-[#F3EFE8] text-stone-50 dark:text-stone-950 text-xs font-semibold">
+          Tampilkan Semua Pantai
+        </button>
+      </div>
+    </section>
+
+    <!-- Kalkulator Estimasi Budget Liburan -->
+    <section id="kalkulator" class="py-14 border-t border-stone-300/70 dark:border-white/[0.08]">
+      <div class="space-y-1.5 mb-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-sand-400">Perencanaan</p>
+        <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-stone-900 dark:text-[#F5F2EB]">Kalkulator Budget Liburan</h2>
+        <p class="text-sm text-stone-600 dark:text-stone-400">Hitung perkiraan biaya masuk, parkir, dan fasilitas tambahan sebelum berangkat ke pantai.</p>
+      </div>
+
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <!-- Input Controls -->
+        <div class="lg:col-span-7 p-6 rounded-2xl border border-stone-300/80 dark:border-white/10 bg-stone-100/75 dark:bg-[#161A22]/90 space-y-5">
+          <div>
+            <label for="calcBeach" class="block text-xs font-semibold uppercase tracking-wide text-stone-600 dark:text-stone-400 mb-2">Pilih Pantai Tujuan</label>
+            <select id="calcBeach"
+              class="w-full px-3.5 py-2.5 rounded-lg border border-stone-300 dark:border-white/15 bg-white dark:bg-[#101318] text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-sand-400/60">
+              <!-- Populated by JS -->
+            </select>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-5">
+            <!-- Visitors -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="calcPeople" class="text-xs font-semibold uppercase tracking-wide text-stone-600 dark:text-stone-400">Jumlah Orang</label>
+                <span id="calcPeopleVal" class="text-sm font-bold text-stone-900 dark:text-sand-300">2 orang</span>
+              </div>
+              <input id="calcPeople" type="range" min="1" max="20" value="2"
+                class="w-full accent-stone-800 dark:accent-sand-300 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-stone-500 mt-1">
+                <span>1</span><span>10</span><span>20</span>
+              </div>
+            </div>
+
+            <!-- Vehicles -->
+            <div>
+              <div class="flex items-center justify-between mb-2">
+                <label for="calcVehicleCount" class="text-xs font-semibold uppercase tracking-wide text-stone-600 dark:text-stone-400">Jumlah Kendaraan</label>
+                <span id="calcVehicleCountVal" class="text-sm font-bold text-stone-900 dark:text-sand-300">1 unit</span>
+              </div>
+              <input id="calcVehicleCount" type="range" min="1" max="5" value="1"
+                class="w-full accent-stone-800 dark:accent-sand-300 cursor-pointer" />
+              <div class="flex justify-between text-[11px] text-stone-500 mt-1">
+                <span>1</span><span>3</span><span>5</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Vehicle Type -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-stone-600 dark:text-stone-400 mb-2">Jenis Kendaraan</p>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" data-vehicle="motor" class="vehicle-btn px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-medium transition-colors bg-stone-900 text-stone-50 border-stone-900 dark:bg-[#F3EFE8] dark:text-stone-950 dark:border-[#F3EFE8]">Motor</button>
+              <button type="button" data-vehicle="mobil" class="vehicle-btn px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-medium transition-colors border-stone-300 dark:border-white/15 text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-white/5">Mobil</button>
+              <button type="button" data-vehicle="none" class="vehicle-btn px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-medium transition-colors border-stone-300 dark:border-white/15 text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-white/5">Tanpa Parkir</button>
+            </div>
+          </div>
+
+          <!-- Optional Add-ons -->
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-wide text-stone-600 dark:text-stone-400 mb-2.5">Opsi Tambahan</p>
+            <div class="space-y-2.5">
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-stone-300/70 dark:border-white/10 bg-white/60 dark:bg-[#101318]/70 cursor-pointer">
+                <span class="flex items-center gap-2.5 text-sm text-stone-800 dark:text-stone-200">
+                  <input id="optGazebo" type="checkbox" class="w-4 h-4 rounded accent-stone-800 dark:accent-sand-300" />
+                  <span>Sewa Gazebo / Bean Bag</span>
+                </span>
+                <span id="optGazeboPrice" class="text-xs font-medium text-stone-500 dark:text-stone-400">+Rp35.000</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-stone-300/70 dark:border-white/10 bg-white/60 dark:bg-[#101318]/70 cursor-pointer">
+                <span class="flex items-center gap-2.5 text-sm text-stone-800 dark:text-stone-200">
+                  <input id="optCamping" type="checkbox" class="w-4 h-4 rounded accent-stone-800 dark:accent-sand-300" />
+                  <span>Paket Camping (per orang)</span>
+                </span>
+                <span id="optCampingPrice" class="text-xs font-medium text-stone-500 dark:text-stone-400">+Rp30.000/org</span>
+              </label>
+
+              <label class="flex items-center justify-between gap-3 p-3 rounded-xl border border-stone-300/70 dark:border-white/10 bg-white/60 dark:bg-[#101318]/70 cursor-pointer">
+                <span class="flex items-center gap-2.5 text-sm text-stone-800 dark:text-stone-200">
+                  <input id="optFood" type="checkbox" checked class="w-4 h-4 rounded accent-stone-800 dark:accent-sand-300" />
+                  <span>Estimasi Kuliner & Minum</span>
+                </span>
+                <span class="text-xs font-medium text-stone-500 dark:text-stone-400">+Rp35.000/org</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Summary Output Card -->
+        <div class="lg:col-span-5 p-6 rounded-2xl border border-stone-300/80 dark:border-white/10 bg-stone-100/85 dark:bg-[#161A22] shadow-lg shadow-black/5 dark:shadow-black/25 space-y-5">
+          <div>
+            <p class="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-sand-400">Ringkasan Estimasi</p>
+            <h3 id="summaryBeachName" class="text-xl font-bold text-stone-900 dark:text-[#F5F2EB] mt-1">Pantai Kedu Warna</h3>
+            <p id="summaryNote" class="text-xs text-stone-500 dark:text-stone-400 mt-0.5"></p>
+          </div>
+
+          <div class="space-y-3 text-sm border-y border-stone-300/70 dark:border-white/10 py-4">
+            <div class="flex justify-between text-stone-600 dark:text-stone-300">
+              <span id="rowTicketLabel">Tiket Masuk</span>
+              <span id="rowTicketVal" class="font-medium text-stone-900 dark:text-white">Rp0</span>
+            </div>
+            <div class="flex justify-between text-stone-600 dark:text-stone-300">
+              <span id="rowParkingLabel">Parkir Kendaraan</span>
+              <span id="rowParkingVal" class="font-medium text-stone-900 dark:text-white">Rp0</span>
+            </div>
+            <div class="flex justify-between text-stone-600 dark:text-stone-300">
+              <span>Tambahan & Kuliner</span>
+              <span id="rowExtraVal" class="font-medium text-stone-900 dark:text-white">Rp0</span>
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex items-baseline justify-between">
+              <span class="text-sm font-medium text-stone-600 dark:text-stone-400">Total Estimasi</span>
+              <span id="summaryTotal" class="text-2xl sm:text-3xl font-extrabold text-stone-900 dark:text-sand-200">Rp0</span>
+            </div>
+            <div class="flex items-center justify-between text-xs text-stone-500 dark:text-stone-400">
+              <span>Perkiraan per orang</span>
+              <span id="summaryPerPerson" class="font-semibold text-stone-700 dark:text-stone-300">Rp0 / orang</span>
+            </div>
+          </div>
+
+          <div class="pt-1 space-y-2.5">
+            <button id="copyBudgetBtn" type="button"
+              class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-stone-900 hover:bg-stone-800 dark:bg-[#F3EFE8] dark:hover:bg-sand-200 text-stone-50 dark:text-stone-950 text-sm font-semibold transition-colors">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span>Salin Rincian Budget</span>
+            </button>
+            <p class="text-[11px] text-stone-500 dark:text-stone-500 leading-relaxed">
+              *Tarif merupakan kisaran referensi wisata Lampung Selatan dan dapat berubah sesuai kebijakan pengelola saat akhir pekan atau hari libur.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Tips Kunjungan -->
+    <section id="tips" class="py-14 border-t border-stone-300/70 dark:border-white/[0.08]">
+      <div class="space-y-1.5 mb-8">
+        <p class="text-xs font-semibold uppercase tracking-widest text-stone-500 dark:text-sand-400">Panduan Singkat</p>
+        <h2 class="text-2xl font-bold tracking-tight text-stone-900 dark:text-[#F5F2EB]">Tips Berwisata ke Pantai Kalianda</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-3 gap-5">
+        <div class="p-5 rounded-2xl border border-stone-300/70 dark:border-white/[0.08] bg-stone-100/65 dark:bg-[#161A22]/80 space-y-2">
+          <i data-lucide="sunset" class="w-5 h-5 text-sand-500 dark:text-sand-400"></i>
+          <h3 class="font-bold text-base text-stone-900 dark:text-[#F5F2EB]">Waktu Terbaik</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">Datang sekitar pukul 15.30–18.00 WIB untuk cahaya teduh dan panorama matahari terbenam di arah barat daya.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-stone-300/70 dark:border-white/[0.08] bg-stone-100/65 dark:bg-[#161A22]/80 space-y-2">
+          <i data-lucide="shield-alert" class="w-5 h-5 text-sand-500 dark:text-sand-400"></i>
+          <h3 class="font-bold text-base text-stone-900 dark:text-[#F5F2EB]">Keselamatan Ombak</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">Perhatikan karakter ombak tiap pantai—Pantai Marina punya karang dan arus lebih kuat dibanding Pantai Embe atau Alau-Alau.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl border border-stone-300/70 dark:border-white/[0.08] bg-stone-100/65 dark:bg-[#161A22]/80 space-y-2">
+          <i data-lucide="wallet" class="w-5 h-5 text-sand-500 dark:text-sand-400"></i>
+          <h3 class="font-bold text-base text-stone-900 dark:text-[#F5F2EB]">Uang Tunai & Akses</h3>
+          <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">Siapkan uang tunai secukupnya untuk tiket masuk, parkir, dan warung pesisir; akses tercepat dari Bandar Lampung via Tol Kalianda.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-stone-300/70 dark:border-white/[0.08] py-8 mt-4">
+    <div class="max-w-5xl mx-auto px-5 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-stone-500">
+      <p>&copy; <span id="currentYear">2026</span> Explore Kalianda — Dibuat oleh <a href="https://github.com/ericprasetiyo11" target="_blank" rel="noopener noreferrer" class="underline hover:text-stone-900 dark:hover:text-stone-200">Eric Prasetiyo</a>.</p>
+      <a href="#beranda" class="hover:text-stone-900 dark:hover:text-stone-200 transition-colors">Kembali ke atas ↑</a>
+    </div>
+  </footer>
+
+  <!-- Beach Detail Modal -->
+  <div id="beachModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="w-full max-w-xl rounded-2xl border border-stone-300 dark:border-white/10 bg-[#ECE8E1] dark:bg-[#161A22] shadow-2xl overflow-hidden animate-fade max-h-[90vh] flex flex-col">
+      <div class="relative h-56 bg-stone-900 shrink-0 overflow-hidden">
+        <img id="modalImg" src="" alt="" class="w-full h-full object-cover" />
+        <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20"></div>
+        <button id="closeModalBtn" type="button" aria-label="Tutup detail pantai"
+          class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-black/60 hover:bg-black/80 text-white flex items-center justify-center">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+        <div class="absolute bottom-4 left-5 right-5">
+          <p id="modalArea" class="text-xs font-medium text-sand-200 mb-0.5"></p>
+          <h3 id="modalTitle" class="text-2xl font-bold text-white"></h3>
+        </div>
+      </div>
+
+      <div class="p-6 space-y-4 overflow-y-auto">
+        <p id="modalDesc" class="text-sm text-stone-600 dark:text-stone-300 leading-relaxed"></p>
+
+        <div class="grid sm:grid-cols-2 gap-3 text-xs">
+          <div class="p-3 rounded-xl bg-stone-200/70 dark:bg-white/[0.04] border border-stone-300/70 dark:border-white/[0.08]">
+            <p class="text-stone-500 dark:text-stone-400">Jam Operasional</p>
+            <p id="modalHours" class="font-semibold text-stone-900 dark:text-stone-100 mt-0.5"></p>
+          </div>
+          <div class="p-3 rounded-xl bg-stone-200/70 dark:bg-white/[0.04] border border-stone-300/70 dark:border-white/[0.08]">
+            <p class="text-stone-500 dark:text-stone-400">Kisaran Tiket Masuk</p>
+            <p id="modalTicket" class="font-semibold text-stone-900 dark:text-stone-100 mt-0.5"></p>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-2">Fasilitas Tersedia</p>
+          <div id="modalFacilities" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div class="pt-4 border-t border-stone-300/70 dark:border-white/10 flex flex-wrap items-center justify-between gap-2">
+          <button id="modalFavBtn" type="button"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-400/70 dark:border-white/15 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-200/70 dark:hover:bg-white/5 transition-colors">
+            <i data-lucide="heart" class="w-4 h-4"></i>
+            <span id="modalFavText">Simpan Favorit</span>
+          </button>
+
+          <div class="flex flex-wrap items-center gap-2">
+            <a id="modalMapsLink" href="#" target="_blank" rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-400/70 dark:border-white/15 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-200/70 dark:hover:bg-white/5 transition-colors">
+              <i data-lucide="map" class="w-4 h-4"></i>
+              <span>Buka Maps</span>
+            </a>
+            <button id="modalCalcBtn" type="button"
+              class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-stone-900 hover:bg-stone-800 dark:bg-[#F3EFE8] dark:hover:bg-sand-200 text-stone-50 dark:text-stone-950 text-xs sm:text-sm font-semibold transition-colors">
+              <i data-lucide="calculator" class="w-4 h-4"></i>
+              <span>Hitung Budget</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2 px-4 py-2.5 rounded-lg bg-stone-900 dark:bg-[#F3EFE8] text-stone-50 dark:text-stone-950 text-xs sm:text-sm font-medium shadow-xl">
+    <i data-lucide="check" class="w-4 h-4 text-sand-400 dark:text-emerald-700"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    const beachesData = [
+      {
+        id: 'kedu-warna',
+        name: 'Pantai Kedu Warna',
+        area: 'Jl. Sinar Laut No. 54, Way Urang, Kalianda',
+        hours: '08.00 – 21.00 WIB (Weekend s.d. 22.00)',
+        ticketDisplay: 'Rp15.000 / orang',
+        pricingMode: 'person',
+        ticketPrice: 15000,
+        motorParking: 5000,
+        carParking: 10000,
+        campingPrice: 30000,
+        gazeboPrice: 35000,
+        categories: ['sunset', 'camping', 'keluarga'],
+        image: 'assets/kedu-warna.jpg',
+        shortDesc: 'Pantai favorit pemburu senja yang menghadap barat daya dengan latar megah Gunung Rajabasa di sisi timur.',
+        fullDesc: 'Berlokasi hanya sekitar 10 menit dari pusat Kota Kalianda, Pantai Kedu Warna terkenal dengan pasir halus, panorama sunrise dan sunset, serta area camping tepi pantai yang lengkap.',
+        facilities: ['Gazebo', 'Area Camping', 'Mushola', 'Toilet & Bilas', 'Spot Foto', 'ATV & Kuda'],
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pantai+Kedu+Warna+Kalianda+Lampung+Selatan'
+      },
+      {
+        id: 'marina',
+        name: 'Pantai Marina',
+        area: 'Desa Merak Belantung, Kec. Kalianda',
+        hours: '07.00 – 18.00 WIB',
+        ticketDisplay: 'Rp30.000 – Rp40.000 / orang',
+        pricingMode: 'person',
+        ticketPrice: 35000,
+        motorParking: 5000,
+        carParking: 10000,
+        campingPrice: 65000,
+        gazeboPrice: 35000,
+        categories: ['estetik', 'sunset'],
+        image: 'assets/marina.jpg',
+        shortDesc: 'Tebing dan gugusan batu karang vulkanik dramatis dengan deburan ombak kuat serta spot foto estetik.',
+        fullDesc: 'Pantai Marina menyuguhkan lanskap pesisir berkarang yang eksotis di Merak Belantung. Ideal untuk fotografi alam, menikmati senja, dan bersantai di area pondok maupun Lumos Hall.',
+        facilities: ['Spot Batu Karang', 'Lumos Hall', 'Pondok Berteduh', 'Warung Makan', 'Kamar Bilas', 'Parkir Luas'],
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pantai+Marina+Kalianda+Lampung+Selatan'
+      },
+      {
+        id: 'embe',
+        name: 'Pantai Embe',
+        area: 'Merak Belantung, Kec. Kalianda',
+        hours: '08.00 – 18.00 WIB',
+        ticketDisplay: 'Rp25.000 – Rp35.000 / orang',
+        pricingMode: 'person',
+        ticketPrice: 30000,
+        motorParking: 5000,
+        carParking: 15000,
+        campingPrice: 40000,
+        gazeboPrice: 35000,
+        categories: ['keluarga', 'estetik'],
+        image: 'assets/embe.jpg',
+        shortDesc: 'Teluk berpasir lembut dengan deretan pohon kelapa rindang dan ombak tenang yang nyaman untuk keluarga.',
+        fullDesc: 'Pantai Embe menawarkan suasana pesisir yang teduh dan bersih dengan garis pantai melengkung landai. Tersedia sewa bean bag, kursi pantai, serta fasilitas bilas yang terawat.',
+        facilities: ['Gazebo & Bean Bag', 'Ombak Tenang', 'Kamar Bilas', 'Wahana Air', 'Parkir Luas'],
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Pantai+Embe+Kalianda+Lampung+Selatan'
+      },
+      {
+        id: 'sanggar',
+        name: 'Pantai Sanggar',
+        area: 'Kec. Kalianda (±15 mnt dari Tol Kalianda)',
+        hours: '08.00 – 20.00 WIB (Café s.d. 21.00)',
+        ticketDisplay: 'Rp15.000 – Rp20.000 / orang',
+        pricingMode: 'person',
+        ticketPrice: 15000,
+        motorParking: 5000,
+        carParking: 10000,
+        campingPrice: 40000,
+        gazeboPrice: 35000,
+        categories: ['sunset', 'estetik', 'camping'],
+        image: 'assets/sanggar.jpg',
+        shortDesc: 'Pantai dengan nuansa santai ala Bali, dilengkapi café tepi pantai dan akses sangat dekat dari pusat kota.',
+        fullDesc: 'Sanggar Beach menggabungkan pantai bersih yang mudah dijangkau dengan café bergaya tropis yang nyaman untuk nongkrong sore, swafoto, hingga berkemah di malam hari.',
+        facilities: ['Café Tepi Pantai', 'Spot Foto Tropis', 'Area Camping', 'Sewa Tenda', 'Toilet & Parkir'],
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Sanggar+Beach+Kalianda+Lampung+Selatan'
+      },
+      {
+        id: 'alau-alau',
+        name: 'Pantai Alau-Alau',
+        area: 'Jl. Sinar Laut No. 81, Way Urang, Kalianda',
+        hours: '08.00 – 18.00 WIB (Resor 24 Jam)',
+        ticketDisplay: 'Paket Motor Rp100rb / Mobil Rp200rb',
+        pricingMode: 'vehicle',
+        ticketPrice: 0,
+        motorParking: 100000,
+        carParking: 200000,
+        campingPrice: 0,
+        gazeboPrice: 0,
+        categories: ['keluarga', 'sunset'],
+        image: 'assets/alau-alau.jpg',
+        shortDesc: 'Pasir putih halus dengan ombak ramah, cottage kayu bernuansa resor, dan panorama Gunung Rajabasa.',
+        fullDesc: 'Alau-Alau Boutique Resort menghadirkan ketenangan pantai berpasir putih yang terlindungi batu karang di ujung bibir pantai. Tiket masuk sistem paket kendaraan sudah termasuk akses gazebo dan kamar bilas.',
+        facilities: ['Gazebo Termasuk Paket', 'Cottage & Villa', 'Ayunan Pantai', 'Kamar Bilas', 'Restoran Resor'],
+        mapsUrl: 'https://www.google.com/maps/search/?api=1&query=Alau+Alau+Boutique+Resort+Kalianda+Lampung+Selatan'
+      }
+    ];
+
+    let activeFilter = 'all';
+    let searchQuery = '';
+    let selectedVehicle = 'motor';
+    let activeModalId = null;
+    let favorites = new Set();
+    let toastTimer = null;
+
+    try {
+      const saved = JSON.parse(localStorage.getItem('explore-kalianda-favs') || '[]');
+      if (Array.isArray(saved)) favorites = new Set(saved);
+    } catch (e) {}
+
+    function saveFavorites() {
+      try { localStorage.setItem('explore-kalianda-favs', JSON.stringify([...favorites])); } catch (e) {}
+    }
+
+    function formatRp(num) {
+      return 'Rp' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      const txt = document.getElementById('toastText');
+      if (!toast || !txt) return;
+      txt.textContent = msg;
+      toast.classList.remove('hidden');
+      toast.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+        toast.classList.remove('flex');
+      }, 2400);
+    }
+
+    /* ---- Ambient Music (Web Audio API) ---- */
+    let audioCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
+    let chordStep = 0;
+    const chords = [
+      [261.63, 329.63, 392.00, 493.88, 587.33],
+      [220.00, 261.63, 329.63, 392.00, 493.88],
+      [174.61, 220.00, 261.63, 329.63, 392.00],
+      [196.00, 246.94, 293.66, 329.63, 392.00]
+    ];
+
+    function playChord(freqs) {
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      const filter = audioCtx.createBiquadFilter();
+      filter.type = 'lowpass';
+      filter.frequency.setValueAtTime(900, now);
+      filter.connect(audioCtx.destination);
+
+      freqs.forEach((freq, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = i === 0 ? 'sine' : 'triangle';
+        osc.frequency.setValueAtTime(freq, now + i * 0.05);
+        const peak = i === 0 ? 0.04 : 0.02;
+        gain.gain.setValueAtTime(0.0001, now + i * 0.05);
+        gain.gain.exponentialRampToValueAtTime(peak, now + i * 0.05 + 0.5);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 3.4);
+        osc.connect(gain);
+        gain.connect(filter);
+        osc.start(now + i * 0.05);
+        osc.stop(now + 3.5);
+      });
+    }
+
+    function toggleMusic() {
+      const eq = document.getElementById('musicEq');
+      const label = document.getElementById('musicLabel');
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { showToast('Browser tidak mendukung audio'); return; }
+      if (!isMusicPlaying) {
+        if (!audioCtx) audioCtx = new AC();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        isMusicPlaying = true;
+        playChord(chords[chordStep % chords.length]);
+        chordStep++;
+        clearInterval(musicInterval);
+        musicInterval = setInterval(() => {
+          if (!isMusicPlaying) return;
+          playChord(chords[chordStep % chords.length]);
+          chordStep++;
+        }, 3200);
+        if (eq) eq.classList.add('eq-playing');
+        if (label) label.textContent = 'Aktif';
+        showToast('Musik santai dinyalakan');
+      } else {
+        isMusicPlaying = false;
+        clearInterval(musicInterval);
+        musicInterval = null;
+        if (eq) eq.classList.remove('eq-playing');
+        if (label) label.textContent = 'Ambience';
+        showToast('Musik santai dijeda');
+      }
+    }
+
+    /* ---- Rotating Hero Tagline ---- */
+    let taglineTimer = null;
+    function startHeroTagline() {
+      const el = document.getElementById('heroTagline');
+      if (!el) return;
+      const lines = [
+        'Jelajahi 5 pantai ikonik dengan panorama Gunung Rajabasa & senja terbaik.',
+        'Bandingkan fasilitas, jam operasional, dan kisaran tiket masuk secara cepat.',
+        'Hitung estimasi budget liburan keluarga atau camping sebelum berangkat.'
+      ];
+      let idx = 0;
+      clearInterval(taglineTimer);
+      taglineTimer = setInterval(() => {
+        el.classList.remove('tagline-in');
+        el.classList.add('tagline-out');
+        setTimeout(() => {
+          idx = (idx + 1) % lines.length;
+          el.textContent = lines[idx];
+          el.classList.remove('tagline-out');
+          el.classList.add('tagline-in');
+        }, 420);
+      }, 3800);
+    }
+
+    function updateFavCounter() {
+      const btn = document.getElementById('favFilterBtn');
+      if (btn) btn.textContent = `Favorit (${favorites.size})`;
+    }
+
+    function toggleFavorite(id) {
+      const b = beachesData.find(x => x.id === id);
+      if (!b) return;
+      if (favorites.has(id)) {
+        favorites.delete(id);
+        showToast(`${b.name} dihapus dari favorit`);
+      } else {
+        favorites.add(id);
+        showToast(`${b.name} disimpan ke favorit`);
+      }
+      saveFavorites();
+      updateFavCounter();
+      renderBeaches();
+      if (activeModalId === id) updateModalFavUI(id);
+    }
+
+    function renderBeaches() {
+      const grid = document.getElementById('beachGrid');
+      const empty = document.getElementById('beachEmpty');
+      if (!grid || !empty) return;
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = beachesData.filter(b => {
+        const matchFilter = activeFilter === 'all'
+          ? true
+          : activeFilter === 'favorit'
+            ? favorites.has(b.id)
+            : b.categories.includes(activeFilter);
+        const matchQuery = !q ||
+          b.name.toLowerCase().includes(q) ||
+          b.area.toLowerCase().includes(q) ||
+          b.shortDesc.toLowerCase().includes(q) ||
+          b.facilities.some(f => f.toLowerCase().includes(q));
+        return matchFilter && matchQuery;
+      });
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(b => {
+        const isFav = favorites.has(b.id);
+        return `
+          <article class="group rounded-2xl border border-stone-300/80 dark:border-white/10 bg-stone-100/75 dark:bg-[#161A22]/90 overflow-hidden hover:border-stone-400 dark:hover:border-sand-400/40 shadow-lg shadow-black/5 dark:shadow-black/25 flex flex-col transition-all animate-fade">
+            <div class="relative aspect-[16/10] overflow-hidden bg-stone-900 cursor-pointer" data-open-beach="${b.id}">
+              <img src="${b.image}" alt="${b.name}" class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500" />
+              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/15"></div>
+              <button type="button" data-fav-beach="${b.id}" aria-label="Simpan ${b.name} ke favorit"
+                class="absolute top-3 right-3 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 backdrop-blur-md border border-white/15 flex items-center justify-center transition-colors ${isFav ? 'text-rose-400' : 'text-white'}">
+                <i data-lucide="heart" class="w-4 h-4 ${isFav ? 'fill-current' : ''}"></i>
+              </button>
+              <div class="absolute bottom-3 left-4 right-4">
+                <span class="inline-block px-2 py-0.5 rounded bg-black/50 backdrop-blur-md text-[11px] font-medium text-sand-200 mb-1">${b.ticketDisplay}</span>
+                <h3 class="text-lg font-bold text-white tracking-tight">${b.name}</h3>
+              </div>
+            </div>
+
+            <div class="p-5 flex-1 flex flex-col justify-between gap-4">
+              <div class="space-y-2.5">
+                <p class="text-xs text-stone-500 dark:text-sand-400 flex items-center gap-1.5">
+                  <i data-lucide="clock" class="w-3.5 h-3.5 shrink-0"></i>
+                  <span class="truncate">${b.hours}</span>
+                </p>
+                <p class="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">${b.shortDesc}</p>
+                <div class="flex flex-wrap gap-1.5 pt-1">
+                  ${b.categories.map(c => `<span class="px-2 py-0.5 rounded text-[11px] font-medium capitalize bg-stone-200/80 dark:bg-white/[0.06] text-stone-700 dark:text-stone-300">${c}</span>`).join('')}
+                </div>
+              </div>
+
+              <div class="pt-3 border-t border-stone-300/60 dark:border-white/[0.08] flex items-center justify-between">
+                <button type="button" data-open-beach="${b.id}"
+                  class="inline-flex items-center gap-1 text-sm font-semibold text-stone-900 dark:text-[#F5F2EB] hover:text-sand-500 dark:hover:text-sand-300 transition-colors">
+                  <span>Lihat Detail</span>
+                  <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                </button>
+                <button type="button" data-calc-beach="${b.id}"
+                  class="text-xs font-medium text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-white transition-colors">
+                  Hitung Budget
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('[data-open-beach]').forEach(el => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('[data-fav-beach]')) return;
+          openBeachModal(el.getAttribute('data-open-beach'));
+        });
+      });
+      grid.querySelectorAll('[data-fav-beach]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleFavorite(btn.getAttribute('data-fav-beach'));
+        });
+      });
+      grid.querySelectorAll('[data-calc-beach]').forEach(btn => {
+        btn.addEventListener('click', () => selectBeachInCalculator(btn.getAttribute('data-calc-beach')));
+      });
+
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function updateModalFavUI(id) {
+      const btn = document.getElementById('modalFavBtn');
+      const txt = document.getElementById('modalFavText');
+      if (!btn || !txt) return;
+      const isFav = favorites.has(id);
+      txt.textContent = isFav ? 'Tersimpan' : 'Simpan Favorit';
+      btn.className = isFav
+        ? 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-rose-500/40 bg-rose-500/10 text-rose-500 text-xs sm:text-sm font-semibold transition-colors'
+        : 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-stone-400/70 dark:border-white/15 text-xs sm:text-sm font-medium text-stone-700 dark:text-stone-200 hover:bg-stone-200/70 dark:hover:bg-white/5 transition-colors';
+    }
+
+    function openBeachModal(id) {
+      const b = beachesData.find(x => x.id === id);
+      const modal = document.getElementById('beachModal');
+      if (!b || !modal) return;
+      activeModalId = id;
+
+      document.getElementById('modalImg').src = b.image;
+      document.getElementById('modalImg').alt = b.name;
+      document.getElementById('modalArea').textContent = b.area;
+      document.getElementById('modalTitle').textContent = b.name;
+      document.getElementById('modalDesc').textContent = b.fullDesc;
+      document.getElementById('modalHours').textContent = b.hours;
+      document.getElementById('modalTicket').textContent = b.ticketDisplay;
+      document.getElementById('modalMapsLink').href = b.mapsUrl;
+      document.getElementById('modalFacilities').innerHTML = b.facilities
+        .map(f => `<span class="px-2.5 py-1 rounded-md text-xs font-medium bg-stone-200/80 dark:bg-white/[0.08] text-stone-700 dark:text-stone-200">${f}</span>`)
+        .join('');
+
+      updateModalFavUI(id);
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function closeBeachModal() {
+      const modal = document.getElementById('beachModal');
+      if (!modal) return;
+      activeModalId = null;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    function selectBeachInCalculator(id) {
+      const sel = document.getElementById('calcBeach');
+      if (sel) sel.value = id;
+      closeBeachModal();
+      calculateBudget();
+      const target = document.getElementById('kalkulator');
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /* ---- Interactive Budget Calculator ---- */
+    let latestBudgetSummaryText = '';
+
+    function populateCalcSelect() {
+      const sel = document.getElementById('calcBeach');
+      if (!sel) return;
+      sel.innerHTML = beachesData.map(b => `<option value="${b.id}">${b.name} (${b.ticketDisplay})</option>`).join('');
+    }
+
+    function calculateBudget() {
+      const beachId = document.getElementById('calcBeach').value;
+      const people = Math.max(1, Number(document.getElementById('calcPeople').value) || 1);
+      const vehicleCount = Math.max(1, Number(document.getElementById('calcVehicleCount').value) || 1);
+      const useGazebo = document.getElementById('optGazebo').checked;
+      const useCamping = document.getElementById('optCamping').checked;
+      const useFood = document.getElementById('optFood').checked;
+
+      const beach = beachesData.find(b => b.id === beachId) || beachesData[0];
+
+      document.getElementById('calcPeopleVal').textContent = `${people} orang`;
+      document.getElementById('calcVehicleCountVal').textContent = selectedVehicle === 'none' ? '0 unit' : `${vehicleCount} unit`;
+
+      // Update add-on price hints
+      document.getElementById('optGazeboPrice').textContent = beach.gazeboPrice === 0 ? 'Sudah termasuk' : `+${formatRp(beach.gazeboPrice)}`;
+      document.getElementById('optCampingPrice').textContent = beach.campingPrice === 0 ? 'Tidak tersedia' : `+${formatRp(beach.campingPrice)}/org`;
+
+      let ticketTotal = 0;
+      let parkingTotal = 0;
+
+      if (beach.pricingMode === 'vehicle') {
+        const unitRate = selectedVehicle === 'mobil' ? beach.carParking : selectedVehicle === 'motor' ? beach.motorParking : beach.motorParking;
+        const units = selectedVehicle === 'none' ? 1 : vehicleCount;
+        ticketTotal = unitRate * units;
+        parkingTotal = 0;
+        document.getElementById('rowTicketLabel').textContent = `Paket Masuk (${selectedVehicle === 'mobil' ? 'Mobil' : 'Motor'} x${units})`;
+        document.getElementById('rowParkingLabel').textContent = 'Parkir & Gazebo';
+        document.getElementById('summaryNote').textContent = 'Sistem paket per kendaraan (sudah termasuk gazebo & bilas)';
+      } else {
+        ticketTotal = beach.ticketPrice * people;
+        const parkUnit = selectedVehicle === 'mobil' ? beach.carParking : selectedVehicle === 'motor' ? beach.motorParking : 0;
+        parkingTotal = parkUnit * vehicleCount;
+        document.getElementById('rowTicketLabel').textContent = `Tiket Masuk (${people} org x ${formatRp(beach.ticketPrice)})`;
+        document.getElementById('rowParkingLabel').textContent = selectedVehicle === 'none'
+          ? 'Parkir Kendaraan (Tanpa parkir)'
+          : `Parkir (${selectedVehicle === 'mobil' ? 'Mobil' : 'Motor'} x${vehicleCount})`;
+        document.getElementById('summaryNote').textContent = `${beach.area}`;
+      }
+
+      const gazeboCost = useGazebo ? beach.gazeboPrice : 0;
+      const campingCost = useCamping ? beach.campingPrice * people : 0;
+      const foodCost = useFood ? 35000 * people : 0;
+      const extraTotal = gazeboCost + campingCost + foodCost;
+
+      const grandTotal = ticketTotal + parkingTotal + extraTotal;
+      const perPerson = grandTotal / people;
+
+      document.getElementById('summaryBeachName').textContent = beach.name;
+      document.getElementById('rowTicketVal').textContent = formatRp(ticketTotal);
+      document.getElementById('rowParkingVal').textContent = beach.pricingMode === 'vehicle' ? 'Termasuk' : formatRp(parkingTotal);
+      document.getElementById('rowExtraVal').textContent = formatRp(extraTotal);
+      document.getElementById('summaryTotal').textContent = formatRp(grandTotal);
+      document.getElementById('summaryPerPerson').textContent = `${formatRp(perPerson)} / orang`;
+
+      latestBudgetSummaryText =
+        `Estimasi Liburan - ${beach.name}\n` +
+        `Pengunjung: ${people} orang | Kendaraan: ${selectedVehicle === 'none' ? 'Tanpa parkir' : `${selectedVehicle} (${vehicleCount})`}\n` +
+        `Tiket: ${formatRp(ticketTotal)} | Parkir: ${beach.pricingMode === 'vehicle' ? 'Termasuk' : formatRp(parkingTotal)} | Tambahan: ${formatRp(extraTotal)}\n` +
+        `Total Estimasi: ${formatRp(grandTotal)} (${formatRp(perPerson)}/orang)`;
+    }
+
+    function copyBudgetSummary() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(latestBudgetSummaryText)
+          .then(() => showToast('Rincian budget berhasil disalin'))
+          .catch(() => fallbackCopy(latestBudgetSummaryText));
+      } else {
+        fallbackCopy(latestBudgetSummaryText);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('Rincian budget berhasil disalin'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function initTheme() {
+      let saved = null;
+      try { saved = localStorage.getItem('explore-kalianda-theme'); } catch (e) {}
+      if (saved === 'warm') {
+        document.documentElement.classList.remove('dark');
+      } else {
+        document.documentElement.classList.add('dark');
+      }
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      try { localStorage.setItem('explore-kalianda-theme', isDark ? 'dark' : 'warm'); } catch (e) {}
+      showToast(isDark ? 'Tema Charcoal aktif' : 'Tema Warm Sand aktif');
+    }
+
+    function updateFilterStyles() {
+      document.querySelectorAll('.beach-filter').forEach(btn => {
+        const active = btn.getAttribute('data-filter') === activeFilter;
+        btn.className = active
+          ? 'beach-filter px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-900 text-stone-50 dark:bg-[#F3EFE8] dark:text-stone-950 transition-colors'
+          : 'beach-filter px-3 py-1.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-400 hover:bg-stone-200/70 dark:hover:bg-white/[0.06] transition-colors';
+      });
+    }
+
+    function updateVehicleStyles() {
+      document.querySelectorAll('.vehicle-btn').forEach(btn => {
+        const active = btn.getAttribute('data-vehicle') === selectedVehicle;
+        btn.className = active
+          ? 'vehicle-btn px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-medium transition-colors bg-stone-900 text-stone-50 border-stone-900 dark:bg-[#F3EFE8] dark:text-stone-950 dark:border-[#F3EFE8]'
+          : 'vehicle-btn px-3 py-2.5 rounded-lg border text-xs sm:text-sm font-medium transition-colors border-stone-300 dark:border-white/15 text-stone-700 dark:text-stone-300 hover:bg-stone-200/70 dark:hover:bg-white/5';
+      });
+    }
+
+    function startLiveClock() {
+      const clockEl = document.getElementById('liveClock');
+      if (!clockEl) return;
+      const update = () => {
+        try {
+          const now = new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(new Date()).replace(/\./g, ':');
+          clockEl.textContent = now;
+        } catch (e) {
+          const d = new Date();
+          const pad = n => String(n).padStart(2, '0');
+          clockEl.textContent = `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}`;
+        }
+      };
+      update();
+      setInterval(update, 1000);
+    }
+
+    function startHeroCharReveal() {
+      const el = document.getElementById('heroTitle');
+      if (!el) return;
+      const text = 'Pesona Pesisir Pantai Kalianda';
+      const words = text.split(' ');
+      el.innerHTML = '';
+
+      const charSpans = [];
+      words.forEach((word, wIdx) => {
+        const wordWrap = document.createElement('span');
+        wordWrap.className = 'inline-block whitespace-nowrap';
+        for (const ch of word) {
+          const span = document.createElement('span');
+          span.className = 'hero-char';
+          span.textContent = ch;
+          wordWrap.appendChild(span);
+          charSpans.push(span);
+        }
+        el.appendChild(wordWrap);
+        if (wIdx < words.length - 1) {
+          el.appendChild(document.createTextNode(' '));
+        }
+      });
+
+      const stepMs = 45;
+      const totalInMs = charSpans.length * stepMs + 420;
+      const holdMs = 3000;
+      const exitStepMs = 24;
+      const totalOutMs = charSpans.length * exitStepMs + 420;
+
+      function runCycle() {
+        // Reset cleanly to left-hidden state
+        charSpans.forEach((s) => {
+          s.style.transitionDelay = '0ms';
+          s.classList.remove('is-visible', 'is-exiting');
+        });
+        void el.offsetWidth;
+
+        // Reveal one by one from left to right
+        charSpans.forEach((s, i) => {
+          s.style.transitionDelay = `${i * stepMs}ms`;
+          s.classList.add('is-visible');
+        });
+
+        // Hold fully visible, then glide out one by one to the right
+        setTimeout(() => {
+          charSpans.forEach((s, i) => {
+            s.style.transitionDelay = `${i * exitStepMs}ms`;
+            s.classList.remove('is-visible');
+            s.classList.add('is-exiting');
+          });
+
+          setTimeout(runCycle, totalOutMs + 220);
+        }, totalInMs + holdMs);
+      }
+
+      runCycle();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      startLiveClock();
+      startHeroCharReveal();
+      populateCalcSelect();
+      updateFavCounter();
+      renderBeaches();
+      calculateBudget();
+      startHeroTagline();
+      if (window.lucide) window.lucide.createIcons();
+
+      const yearEl = document.getElementById('currentYear');
+      if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+      document.getElementById('themeToggle').addEventListener('click', toggleTheme);
+      document.getElementById('musicToggle').addEventListener('click', toggleMusic);
+
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+      document.querySelectorAll('.beach-filter').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeFilter = btn.getAttribute('data-filter');
+          updateFilterStyles();
+          renderBeaches();
+        });
+      });
+
+      document.getElementById('beachSearch').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderBeaches();
+      });
+
+      document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        activeFilter = 'all';
+        searchQuery = '';
+        document.getElementById('beachSearch').value = '';
+        updateFilterStyles();
+        renderBeaches();
+      });
+
+      // Calculator listeners
+      ['calcBeach', 'calcPeople', 'calcVehicleCount', 'optGazebo', 'optCamping', 'optFood'].forEach(id => {
+        document.getElementById(id).addEventListener('input', calculateBudget);
+        document.getElementById(id).addEventListener('change', calculateBudget);
+      });
+
+      document.querySelectorAll('.vehicle-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          selectedVehicle = btn.getAttribute('data-vehicle');
+          updateVehicleStyles();
+          calculateBudget();
+        });
+      });
+
+      document.getElementById('copyBudgetBtn').addEventListener('click', copyBudgetSummary);
+
+      // Modal listeners
+      document.getElementById('closeModalBtn').addEventListener('click', closeBeachModal);
+      document.getElementById('modalFavBtn').addEventListener('click', () => {
+        if (activeModalId) toggleFavorite(activeModalId);
+      });
+      document.getElementById('modalCalcBtn').addEventListener('click', () => {
+        if (activeModalId) selectBeachInCalculator(activeModalId);
+      });
+      document.getElementById('beachModal').addEventListener('click', (e) => {
+        if (e.target.id === 'beachModal') closeBeachModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeBeachModal();
+      });
+    });
+  </script>
+</body>
+</html>
